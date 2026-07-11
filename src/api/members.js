@@ -1,0 +1,17 @@
+import api from './axios'
+
+export const getMembers = (params) => api.get('/members', { params })
+export const getMember = (id) => api.get(`/members/${id}`)
+export const createMember = (data) => api.post('/members', data)
+export const updateMember = (id, data) => api.put(`/members/${id}`, data)
+export const deleteMember = (id) => api.delete(`/members/${id}`)
+export const getMemberQR = (id) => api.get(`/members/${id}/qr`, { responseType: 'blob' })
+export const freezeMembership = (id, data) => api.post(`/members/${id}/freeze`, data)
+export const unfreezeMembership = (id) => api.post(`/members/${id}/unfreeze`)
+export const getMemberMemberships = (id, params) => api.get(`/members/${id}/memberships`, { params })
+export const getMemberAttendance = (id, params) => api.get(`/members/${id}/attendance`, { params })
+export const assignTrainer = (id, data) => api.post(`/members/${id}/assign-trainer`, data)
+export const getMemberWorkoutPlan = (id) => api.get(`/members/${id}/workout-plan`)
+export const getMemberDietPlan = (id) => api.get(`/members/${id}/diet-plan`)
+export const getMemberProgress = (id) => api.get(`/members/${id}/progress`)
+export const getMemberPhotos = (id) => api.get(`/members/${id}/progress/photos`)
